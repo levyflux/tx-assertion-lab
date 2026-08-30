@@ -1,0 +1,36 @@
+{
+  "clientOutput": {
+    "format": "ethrex-snapshot@0.1.0",
+    "caseId": "balance-change",
+    "specRevision": "eip-7906-test-profile",
+    "completeness": {
+      "balances": true,
+      "storage": true,
+      "code": true,
+      "nonce": true,
+      "events": true
+    },
+    "gasPrecharge": null,
+    "pre": {
+      "0x1111111111111111111111111111111111111111": {
+        "balance": "10",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+        "storage": {}
+      }
+    },
+    "post": {
+      "0x1111111111111111111111111111111111111111": {
+        "balance": "9",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+        "storage": {}
+      }
+    },
+    "events": [],
+    "receipt": {
+      "transactionStatus": "success",
+      "gasUsed": "1000"
+    }
+  }
+}

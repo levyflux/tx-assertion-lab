@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tx-assertion-lab.local/schemas/diff-0.1.0.json",
+  "title": "tx-assertion-lab canonical diff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "specRevision", "completeness", "changes"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "specRevision": { "type": "string", "minLength": 1 },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["balances", "storage", "code", "nonce", "events"],
+      "properties": {
+        "balances": { "type": "boolean" },
+        "storage": { "type": "boolean" },
+        "code": { "type": "boolean" },
+        "nonce": { "type": "boolean" },
+        "events": { "type": "boolean" }
+      }
+    },
+    "gasPrecharge": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["payer", "amount"],
+      "properties": {
+        "payer": { "$ref": "#/$defs/address" },
+        "amount": { "$ref": "#/$defs/quantity" }
+      }
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["balances", "storage", "code", "nonce", "events"],
+      "properties": {
+        "balances": { "type": "array", "items": { "$ref": "#/$defs/balance" } },
+        "storage": { "type": "array", "items": { "$ref": "#/$defs/storage" } },
+        "code": { "type": "array", "items": { "$ref": "#/$defs/code" } },
+        "nonce": { "type": "array", "items": { "$ref": "#/$defs/nonce" } },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+      }
+    }
+  },
+  "$defs": {
+    "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "bytes": { "type": "string", "pattern": "^0x([0-9a-fA-F]{2})*$" },
+    "bytes32": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+    "quantity": { "type": "string", "pattern": "^(0|[1-9][0-9]*|0x[0-9a-fA-F]+)$" },
+    "balance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "before", "after"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "before": { "$ref": "#/$defs/quantity" },
+        "after": { "$ref": "#/$defs/quantity" }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "slot", "before", "after"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "slot": { "$ref": "#/$defs/bytes32" },
+        "before": { "$ref": "#/$defs/bytes32" },
+        "after": { "$ref": "#/$defs/bytes32" }
+      }
+    },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "before", "after"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "before": { "$ref": "#/$defs/bytes32" },
+        "after": { "$ref": "#/$defs/bytes32" }
+      }
+    },
+    "nonce": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "changed"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "changed": { "const": true }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emitter", "topics", "data"],
+      "properties": {
+        "emitter": { "$ref": "#/$defs/address" },
+        "topics": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/bytes32" } },
+        "data": { "$ref": "#/$defs/bytes" }
+      }
+    }
+  }
+}

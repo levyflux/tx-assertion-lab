@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "raw balance and event assertion",
+  "unmatched": {
+    "balances": "deny",
+    "storage": "ignore",
+    "code": "ignore",
+    "nonce": "ignore",
+    "events": "deny"
+  },
+  "rules": [
+    {
+      "id": "exact-raw-spend",
+      "kind": "balanceDelta",
+      "address": "0x1111111111111111111111111111111111111111",
+      "min": "-100",
+      "max": "-100",
+      "basis": "raw"
+    },
+    {
+      "id": "expected-event",
+      "kind": "eventPattern",
+      "emitter": "0x2222222222222222222222222222222222222222",
+      "occurrence": 0,
+      "topics": [],
+      "data": "0x1234"
+    }
+  ]
+}

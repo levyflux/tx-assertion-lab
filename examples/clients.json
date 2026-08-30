@@ -1,0 +1,18 @@
+{
+  "clients": [
+    {
+      "name": "fixture-a",
+      "mode": "command",
+      "command": "node",
+      "args": ["./fixtures/fake-client.mjs", "{vector}", "same"],
+      "version": "test-only"
+    },
+    {
+      "name": "fixture-b",
+      "mode": "command",
+      "command": "node",
+      "args": ["./fixtures/fake-client.mjs", "{vector}", "same"],
+      "version": "test-only"
+    }
+  ]
+}

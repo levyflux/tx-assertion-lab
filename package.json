@@ -1,0 +1,21 @@
+{
+  "name": "tx-assertion-lab",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Reference policy evaluator and conformance lab for EIP-7906 transaction assertions",
+  "type": "module",
+  "bin": {
+    "tx-assertion": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "example": "node ./src/cli.mjs evaluate --policy ./examples/shield-policy.json --diff ./examples/shield-diff.json",
+    "compile:example": "node ./src/cli.mjs compile --policy ./examples/compiled-policy.json",
+    "frames:example": "node ./src/cli.mjs validate-frames --transaction ./examples/frames.json --required-target 0x5555555555555555555555555555555555555555",
+    "differential:example": "node ./src/cli.mjs differential --policy ./examples/differential-policy.json --vector ./test/fixtures/differential-vector.json --manifest ./examples/clients.json"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
